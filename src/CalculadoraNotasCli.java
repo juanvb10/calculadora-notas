@@ -35,7 +35,7 @@ public class CalculadoraNotasCli {
                     ejecutarNotaNecesaria();
                     break;
                 case 4:
-                    System.out.println("Módulo de clasificación pendiente.");
+                    ejecutarClasificacion();
                     break;
                 case 5:
                     System.out.println("Saliendo de la Calculadora de Notas...");
@@ -88,6 +88,12 @@ public class CalculadoraNotasCli {
         } else if (necesaria > CalculadoraNotas.NOTA_MAXIMA_ESCALA) {
             System.out.println("Nota: supera el máximo de la escala (5.0); no alcanza matemáticamente.");
         }
+    }
+
+    private void ejecutarClasificacion() {
+        double nota = leerNota("Ingrese la nota o promedio a clasificar: ");
+        String desempeno = calculadora.clasificarDesempeno(nota);
+        System.out.println("Desempeño: " + desempeno);
     }
 
     private double leerNota(String mensaje) {
