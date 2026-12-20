@@ -26,7 +26,7 @@ public class CalculadoraNotasCli {
 
             switch (opcion) {
                 case 1:
-                    System.out.println("Módulo de promedio pendiente.");
+                    ejecutarPromedio();
                     break;
                 case 2:
                     System.out.println("Módulo de aprobación pendiente.");
@@ -56,6 +56,14 @@ public class CalculadoraNotasCli {
         System.out.println("4. Clasificar desempeño");
         System.out.println("5. Salir");
         System.out.println();
+    }
+
+    private void ejecutarPromedio() {
+        double n1 = leerNota("Ingrese la nota 1: ");
+        double n2 = leerNota("Ingrese la nota 2: ");
+        double n3 = leerNota("Ingrese la nota 3: ");
+        double promedio = calculadora.calcularPromedio(n1, n2, n3);
+        System.out.printf(Locale.US, "El promedio del estudiante es: %.1f%n", promedio);
     }
 
     private double leerNota(String mensaje) {
