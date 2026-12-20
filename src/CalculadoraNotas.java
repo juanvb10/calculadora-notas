@@ -74,4 +74,24 @@ public class CalculadoraNotas {
         }
         return porcentaje > 1.0 ? porcentaje / 100.0 : porcentaje;
     }
+
+    /**
+     * Módulo 4: Clasifica el desempeño académico según la escala institucional.
+     *
+     * @param nota promedio o nota final en escala [0.0, 5.0]
+     * @return "Bajo", "Básico", "Alto" o "Superior"
+     */
+    public String clasificarDesempeno(double nota) {
+        validarNota(nota);
+        if (nota < 3.0) {
+            return "Bajo";
+        }
+        if (nota < 4.0) {
+            return "Básico";
+        }
+        if (nota < 4.6) {
+            return "Alto";
+        }
+        return "Superior";
+    }
 }
