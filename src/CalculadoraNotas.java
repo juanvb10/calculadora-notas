@@ -37,4 +37,17 @@ public class CalculadoraNotas {
         }
         return suma / notas.length;
     }
+
+    /**
+     * Módulo 2: Determina si el promedio cumple o supera la nota mínima de aprobación.
+     *
+     * @param promedio   promedio obtenido por el estudiante
+     * @param notaMinima nota mínima requerida para aprobar
+     * @return true si aprueba, false si reprueba
+     */
+    public boolean verificarAprobacion(double promedio, double notaMinima) {
+        validarNota(promedio);
+        validarNota(notaMinima);
+        return promedio >= notaMinima;
+    }
 }
