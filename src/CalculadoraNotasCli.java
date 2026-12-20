@@ -29,7 +29,7 @@ public class CalculadoraNotasCli {
                     ejecutarPromedio();
                     break;
                 case 2:
-                    System.out.println("Módulo de aprobación pendiente.");
+                    ejecutarAprobacion();
                     break;
                 case 3:
                     System.out.println("Módulo de nota necesaria pendiente.");
@@ -64,6 +64,16 @@ public class CalculadoraNotasCli {
         double n3 = leerNota("Ingrese la nota 3: ");
         double promedio = calculadora.calcularPromedio(n1, n2, n3);
         System.out.printf(Locale.US, "El promedio del estudiante es: %.1f%n", promedio);
+    }
+
+    private void ejecutarAprobacion() {
+        double promedio = leerNota("Ingrese el promedio del estudiante: ");
+        double notaMinima = leerNota("Ingrese la nota mínima para aprobar: ");
+        if (calculadora.verificarAprobacion(promedio, notaMinima)) {
+            System.out.println("El estudiante aprueba la asignatura.");
+        } else {
+            System.out.println("El estudiante reprueba la asignatura.");
+        }
     }
 
     private double leerNota(String mensaje) {
