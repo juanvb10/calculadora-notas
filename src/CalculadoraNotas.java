@@ -50,4 +50,28 @@ public class CalculadoraNotas {
         validarNota(notaMinima);
         return promedio >= notaMinima;
     }
+
+    /**
+     * Módulo 3: Calcula la nota necesaria en la evaluación final para alcanzar
+     * la nota mínima de aprobación.
+     *
+     * @param notaMinima         nota mínima requerida para aprobar [0.0, 5.0]
+     * @param notaActual         nota acumulada actual [0.0, 5.0]
+     * @param porcentajeFaltante porcentaje faltante (acepta 0-100 o 0.0-1.0)
+     * @return nota necesaria en la evaluación final
+     */
+    public double calcularNotaNecesaria(double notaMinima, double notaActual, double porcentajeFaltante) {
+        validarNota(notaMinima);
+        validarNota(notaActual);
+
+        double fraccionFaltante = normalizarPorcentaje(porcentajeFaltante);
+        return (notaMinima - notaActual) / fraccionFaltante;
+    }
+
+    private double normalizarPorcentaje(double porcentaje) {
+        if (Double.isNaN(porcentaje) || porcentaje <= 0.0 || porcentaje > 100.0) {
+            throw new IllegalArgumentException("El porcentaje faltante debe ser mayor a 0 y máximo 100.");
+        }
+        return porcentaje > 1.0 ? porcentaje / 100.0 : porcentaje;
+    }
 }

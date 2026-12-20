@@ -32,7 +32,7 @@ public class CalculadoraNotasCli {
                     ejecutarAprobacion();
                     break;
                 case 3:
-                    System.out.println("Módulo de nota necesaria pendiente.");
+                    ejecutarNotaNecesaria();
                     break;
                 case 4:
                     System.out.println("Módulo de clasificación pendiente.");
@@ -73,6 +73,20 @@ public class CalculadoraNotasCli {
             System.out.println("El estudiante aprueba la asignatura.");
         } else {
             System.out.println("El estudiante reprueba la asignatura.");
+        }
+    }
+
+    private void ejecutarNotaNecesaria() {
+        double notaMinima = leerNota("Ingrese la nota mínima para aprobar: ");
+        double notaActual = leerNota("Ingrese la nota actual acumulada: ");
+        double porcentajeFaltante = leerPorcentaje("Ingrese el porcentaje faltante (ej. 30 para 30%): ");
+
+        double necesaria = calculadora.calcularNotaNecesaria(notaMinima, notaActual, porcentajeFaltante);
+        System.out.printf(Locale.US, "La nota necesaria en la evaluación final es: %.1f%n", necesaria);
+        if (necesaria <= 0.0) {
+            System.out.println("Nota: ya superó la nota mínima con el acumulado actual.");
+        } else if (necesaria > CalculadoraNotas.NOTA_MAXIMA_ESCALA) {
+            System.out.println("Nota: supera el máximo de la escala (5.0); no alcanza matemáticamente.");
         }
     }
 
