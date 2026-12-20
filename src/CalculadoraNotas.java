@@ -1,0 +1,22 @@
+/**
+ * Contiene la lógica de cálculo académico para la Calculadora de Notas
+ * sobre una escala de 0.0 a 5.0.
+ */
+public class CalculadoraNotas {
+
+    public static final double NOTA_MINIMA_ESCALA = 0.0;
+    public static final double NOTA_MAXIMA_ESCALA = 5.0;
+
+    /**
+     * Valida que una nota se encuentre dentro de la escala [0.0, 5.0].
+     *
+     * @param nota valor numérico a validar
+     */
+    public void validarNota(double nota) {
+        if (Double.isNaN(nota) || nota < NOTA_MINIMA_ESCALA || nota > NOTA_MAXIMA_ESCALA) {
+            throw new IllegalArgumentException(
+                "La nota debe estar entre " + NOTA_MINIMA_ESCALA + " y " + NOTA_MAXIMA_ESCALA + "."
+            );
+        }
+    }
+}

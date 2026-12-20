@@ -1,0 +1,17 @@
+# Bytecode y compilados Java
+*.class
+out/
+bin/
+build/
+
+# IDEs y editores
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
