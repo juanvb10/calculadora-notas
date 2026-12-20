@@ -19,4 +19,22 @@ public class CalculadoraNotas {
             );
         }
     }
+
+    /**
+     * Módulo 1: Calcula el promedio aritmético de una o más notas.
+     *
+     * @param notas arreglo o varargs de notas en escala [0.0, 5.0]
+     * @return promedio de las notas
+     */
+    public double calcularPromedio(double... notas) {
+        if (notas == null || notas.length == 0) {
+            throw new IllegalArgumentException("Debe ingresar al menos una nota.");
+        }
+        double suma = 0.0;
+        for (double nota : notas) {
+            validarNota(nota);
+            suma += nota;
+        }
+        return suma / notas.length;
+    }
 }
